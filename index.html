@@ -1568,10 +1568,12 @@ addEventListener("keyup", e => {
 
 document.addEventListener("mousemove", e => {
   if (document.pointerLockElement === document.body && running && !paused && cameraMode !== 2) {
-    yaw += e.movementX * 0.0024;
+    yaw -= e.movementX * 0.0024;
     pitch -= e.movementY * 0.0024;
     pitch = THREE.MathUtils.clamp(pitch, -1.35, 1.35);
     updateCamera();
+  }
+});
   }
 });
 
