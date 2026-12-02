@@ -284,7 +284,8 @@ const $ = id => document.getElementById(id);
 let engineReady = false;
 let startRequested = false;
 $("deploy").addEventListener("click", () => {
-  if (!engineReady) {
+  if (engineReady) {
+    startGame
     startRequested = true;
     $("deploy").disabled = true;
     $("deploy").textContent = "LOADING...";
